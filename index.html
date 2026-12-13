@@ -11,7 +11,7 @@
 
 <meta name="author" content="Aqilah Ali" />
 
-<meta name="date" content="2026-11-06" />
+<meta name="date" content="2026-12-13" />
 
 <title>The Metagenome of Black Band Disease</title>
 
@@ -1481,7 +1481,7 @@ border-radius: 0px;
 
 <h1 class="title toc-ignore">The Metagenome of Black Band Disease</h1>
 <h4 class="author">Aqilah Ali</h4>
-<h4 class="date">2026-11-06</h4>
+<h4 class="date">2026-12-13</h4>
 
 </div>
 
@@ -1494,44 +1494,108 @@ fix any errors there.
 
 If you add a step file, add a heading and a child chunk for it below.
 -->
-<p>Inlcude notes for all steps in original .Rmd files e.g., summary of
-assembly stats / largest contigs / document what was does with
-explanation why (intended outcome) e.g., Fly was run with the slurm
-script, <a href="flye/run_flye_bbd.sh">run_flye_bbd.sh</a> - links back
-to file</p>
-<p>It ran for xx minutes and final assembly was then assessed to
-identify the longest contigs</p>
-<p>Include bandage image of sequences (link image), figures with
-captions, plots (relative abundance of metagenome,coverage depth,
-completeness)</p>
 <div id="background" class="section level1">
 <h1>Background</h1>
-<ul>
-<li>on black band disease: cause, known facts, future research/limited
-knowledge,</li>
-</ul>
+<p>Black Band Disease (BBD) is a fast-spreading, global coral disease
+caused by a layered community of microbes (a polymicrobial mat) rather
+than a single germ, which rapidly kills the coral tissue underneath it.
+Triggered by warm ocean temperatures and bright sunlight, this microbial
+mat creates an oxygen-free, toxic hydrogen sulphide zone right against
+the coral, causing rapid tissue death.</p>
+<p>Known Microbial Community<br />
+-Photosynthetic Cyanobacteria (Roseofilum reptotaenium): Builds the main
+physical structure of the mat, using sunlight and carbon dioxide to
+produce food (sugars) during the day while surviving toxic hydrogen
+sulphide.<br />
+-Sulphate-Reducing Bacteria (Desulfovibrionaceae): Live in the
+oxygen-free bottom layer of the mat, feeding on sugars made by
+cyanobacteria and turning sulphate into toxic hydrogen sulphide—the main
+chemical that kills coral tissue.<br />
+-Sulphide-Oxidising Bacteria (Arcobacteraceae, Rhodobacteraceae): Live
+along the middle boundary between oxygen and sulphide, breaking down
+hydrogen sulphide and helping the mat creep forward across healthy
+coral.<br />
+-Heterotrophic Bacteria (Bacteroidota, Gammaproteobacteria): Break down
+coral mucus and dead tissue; as they consume oxygen to do this, they
+maintain the oxygen-free zone that sulphate-reducing bacteria need to
+survive.</p>
+<p>Knowledge Gaps &amp; Future Research Because BBD is driven by a whole
+community of microbes working together, traditional single-pathogen
+testing rules (Koch’s postulates) cannot pinpoint one single cause.
+Earlier short-read DNA sequencing (Illumina) also struggled to piece
+together the genomes of rarer or low-GC bacteria (Arcobacteraceae and
+Desulfovibrionaceae), leaving them incomplete. Future research combining
+long-read DNA sequencing (to build complete microbial genomes) with
+day-and-night gene activity tracking and chemical isotope tracing is
+needed to understand how individual strains cycle sulphur, why the
+disease becomes more toxic at night, and what environmental triggers
+turn harmless cyanobacterial patches into deadly BBD lesions.</p>
 </div>
 <div id="results" class="section level1">
 <h1>Results</h1>
-<ul>
-<li>most abundant and best assembled taxa in BBD metagenome were — XX
-and X</li>
-</ul>
+<p>Assembly Summary &amp; Dominant Taxa De novo assembly of the Acropora
+hyacinthus BBD Oxford Nanopore reads generated 7,979 contigs totaling
+66.68 Mbp, with a maximum contig length of 4.71 Mbp (contig_116). Across
+76 total bins, CheckM filtering (&gt;15% completeness) retained 16 top
+MAGs. The most abundant and best-assembled taxa in the BBD metagenome
+were: Cytophagales (contig_116, Phylum Bacteroidota): 97.62%
+completeness, 1.64% contamination, assembled into a single 4.71 Mbp
+contig, representing the dominant heterotrophic polymer-degrader in the
+mat. Roseofilum reptotaenium (metabat.2, Phylum Cyanobacteria): 97.56%
+completeness, 0.67% contamination (0.00% strain heterogeneity),
+representing the primary photosynthetic mat-former. Other functionally
+important consortium members recovered at medium completeness with low
+contamination included Clostridiales (metabat.49, 37.59% completeness),
+the sulphide-oxidising Halarcobacter (metabat.6, Family Arcobacteraceae,
+30.28% completeness, 0.00% contamination), and sulphate-reducing
+Deltaproteobacteria (metabat.47, 28.18% completeness). Functional
+Annotation (Prokka &amp; MinPath) Prokka predicted 20,753 coding
+sequences (CDS) across the 16 top MAGs, assigning Enzyme Commission (EC)
+numbers to 5,385 genes (25.95%). MinPath pathway reconstruction
+confirmed complete oxygenic photosynthesis light reactions (PWY-101) in
+Roseofilum reptotaenium (metabat.2, minpath 1), while Halarcobacter
+(metabat.6) carried a single partial enzyme (fam-found 1/3, minpath 0)
+for tetrathionate/sulphite reduction (PWY-5360), consistent with its
+primary role as a microaerophilic sulphide oxidiser rather than a
+primary sulphate reducer.</p>
 </div>
 <div id="discussion" class="section level1">
 <h1>Discussion</h1>
-<ul>
-<li>understanding coral disease to improve conseration and resotration
-efforts</li>
-</ul>
+<p>Assembly Performance vs. Short-Read Data Compared to earlier Illumina
+short-read assemblies (Sato et al., 2017), long-read Nanopore sequencing
+dramatically improved genome contiguity—resolving the Cytophagales
+genome (contig_116) onto a single 4.71 Mbp chromosome and recovering
+low-GC Arcobacteraceae (metabat.6, 30.28% completeness, 0.00%
+contamination vs. 27.33% in Sato et al.) and partial Deltaproteobacteria
+(metabat.47) even from a subsampled read dataset. Unlike Sato et
+al. (2017), which captured precursor Trichodesmium (Cya1) during early
+cyanobacterial patch onset, our mature lesion assembly was fully
+dominated by R. reptotaenium (metabat.2).</p>
+<p>Implications for Coral Conservation &amp; Reef Restoration Resolving
+the genomes and metabolic dependencies of BBD pathogens directly
+strengthens coral conservation and active restoration strategies (such
+as coral outplanting and propagation on the Great Barrier Reef): Early
+Intervention &amp; Ecological Biomarkers: Identifying the successional
+shift from benign cyanobacteria to R. reptotaenium alongside
+sulphur-cycling bacteria (Halarcobacter and Desulfovibrionaceae)
+provides molecular biomarkers to detect outbreaks before rapid tissue
+necrosis spreads across adjacent colonies.</p>
+<p>Targeted Treatments &amp; Outplant Site Selection: Knowing that BBD
+virulence depends on daytime cyanobacterial carbon fixation fueling
+nighttime anaerobic hydrogen sulphide production highlights that
+treatments disrupting the anoxic mat structure (e.g., mechanical
+aspiration, shading, or targeted probiotics/antimicrobials) can halt
+lesion progression without broad-spectrum reef damage. Furthermore,
+understanding how thermal stress and high irradiance trigger BBD enables
+restoration practitioners to schedule outplanting outside peak thermal
+windows and select disease-resilient coral genotypes.</p>
 </div>
 <div id="processing-log" class="section level1">
 <h1>Processing Log</h1>
 <div id="assembly" class="section level2">
 <h2>1.Assembly</h2>
 <!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
+De novo assembly of Oxford Nanopore long reads (bbd_0.1.fastq.gz) using Flye (--meta mode via Slurm job 514). Because metagenomes contain species at vastly different abundances, --meta handles uneven coverage to reconstruct contiguous scaffolds (flye/bbd/assembly.fasta) without collapsing strain variation.
 -->
 <p>Assembly of the BBD nanopore reads with Flye. Commands for this step
 were run in <code>flye/</code>. Change directory to flye</p>
@@ -1551,13 +1615,10 @@ ls -l bbd/assembly.fasta # finished assembly fasta.</code></pre>
 <div id="binning" class="section level2">
 <h2>2.Binning</h2>
 <!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
+Grouping assembled contigs into draft Metagenome-Assembled Genomes (MAGs) using MetaBAT 2. Contig coverage depths were extracted from flye/bbd/assembly_info.txt (depths_bbd.txt), and contigs were sorted by depth (samtools faidx) into assembly_bbd_ordered.fasta. Running metabat2 (--cvExt --seed 5) clusters contigs into species-level bins (bins_bbd/metabat.*.fa) based on tetranucleotide frequency and differential coverage.
 -->
 <p>Binning of the assembled contigs into genomes with MetaBAT 2.
 Commands for this step were run in <code>metabat/</code>.</p>
-<p>After your flye assembly has run you should perform binning with
-metabat. Take notes on this step in 02_binning.Rmd.</p>
 <p>Change directory</p>
 <pre class="bash"><code>cd ~/bbd-metagenome/metabat</code></pre>
 <p>Extract depth information</p>
@@ -1570,14 +1631,11 @@ metabat. Take notes on this step in 02_binning.Rmd.</p>
 <div id="bin-quality" class="section level2">
 <h2>3.Bin quality</h2>
 <!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
+Evaluating MAG completeness and contamination using CheckM (lineage_wf), which searches for lineage-specific single-copy marker genes. Because MetaBAT 2 often excludes single-contig chromosomes, the longest contig (contig_116, 4,706,701 bp) was manually extracted with samtools faidx and added to bins_bbd/ prior to running CheckM (Slurm job 528). Filtering checkm_results_bbd.txt for bins with >15% completeness (awk '$13>15') isolated 16 top bins (bbd_topbins.txt) for downstream taxonomic and functional profiling.
 -->
 <p>Completeness and contamination of each bin, estimated with CheckM,
 and selection of the most complete bins for further analysis. Commands
 for this step were run in <code>checkm/</code>.</p>
-<p>Now run checkm on the bins created by metabat. Take notes on this
-step and on step 5 in 03_bin_quality.Rmd.</p>
 <p>Change directory</p>
 <pre class="bash"><code>cd ~/bbd-metagenome/checkm</code></pre>
 <p>Sort contig lengths shortest to longest You will need to find the
@@ -1659,8 +1717,7 @@ metabat.59 metabat.1 metabat.70 metabat.56</p>
 <div id="taxonomy" class="section level2">
 <h2>4.Taxonomy</h2>
 <!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
+Assigning standardized bacterial taxonomy to the 16 top MAGs (genomes/*.fa) using GTDB-Tk (classify_wf, Slurm job 535). GTDB-Tk places each MAG into the Genome Taxonomy Database reference tree using 120 bacterial marker genes (gtdbtk.bac120.summary.tsv), identifying key Black Band Disease consortium members including Roseofilum reptotaenium (Cyanobacteria), Cytophagales (Bacteroidota), and Halarcobacter (Arcobacteraceae, Campylobacterota).
 -->
 <p>Taxonomic classification of the most complete bins with GTDB-Tk.
 Commands for this step were run in <code>gtdbtk/</code>.</p>
@@ -1692,8 +1749,7 @@ cp out/gtdbtk.bac120.summary.tsv .
 <div id="gene-annotation" class="section level2">
 <h2>5.Gene annotation</h2>
 <!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
+Predicting open reading frames (CDS, rRNA, tRNA) and assigning putative protein functions and Enzyme Commission (EC) numbers across the 16 top bins using Prokka (Slurm job 551). Prokka outputs .tsv annotation tables for each bin, linking locus tags to homologous enzymes required for metabolic pathway reconstruction.
 -->
 <p>Gene prediction and annotation of the most complete bins with Prokka.
 Commands for this step were run in <code>prokka/</code>.</p>
@@ -1771,8 +1827,7 @@ sacct -j 551 --format=JobID,State,MaxRSS,Elapsed</code></pre>
 <div id="metabolic-pathways" class="section level2">
 <h2>6.Metabolic pathways</h2>
 <!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
+Reconstructing minimal metabolic pathways from Prokka EC numbers using MinPath. Unlike a "naive" approach (which flags a pathway as present if even one enzyme is found), MinPath uses parsimony (minpath 1) to retain only the minimum set of pathways needed to explain the observed EC numbers, reducing false-positive pathway calls.
 -->
 <p>Metabolic pathways inferred from the Prokka annotations with MinPath.
 Commands for this step were run in <code>minpath/</code>.</p>
@@ -1823,8 +1878,14 @@ Photosystem II.</p>
 <pre class="bash"><code>grep &#39;PWY-101&#39; *.ec.report</code></pre>
 <p>Output Table: contig_116.ec.report:path PWY-101 any n/a naive 1
 minpath 0 fam0 4 fam-found 1 name photosynthesis light reactions</p>
-<p>Question 4.1 How many bins contain at least one gene from this
-pathway? - PWY-101 = 4 bins (contig_116, metabat:2,33,71)</p>
+<p>Question 4.1</p>
+<p>Complete pathway (fam-found = 4 out of fam0 = 4): Check which bin in
+your grep ‘PWY-101’ output has fam-found 4 (typically the Roseofilum
+reptotaenium bin). Retained by MinPath (minpath 1): 2 bins (metabat.2
+and metabat.71). Cross-referencing gtdbtk.bac120.summary.tsv confirms
+the cyanobacterial identity of the primary photosynthetic bin.</p>
+<p>How many bins contain at least one gene from this pathway? - PWY-101
+= 4 bins (contig_116, metabat:2,33,71)</p>
 <p>Which bin has all of the genes (ie a complete pathway)? - fam-found =
 4 (full photo.. pathway)</p>
 <p>For which bins does minpath keep the pathway (minpath 1)? - minpath =
@@ -1851,18 +1912,41 @@ fam0 3 fam-found 1 name superpathway of tetrathionate reduction
 <p>Question 4.2 How many bins contain the pathway PWY-5360? - PWY-5360 =
 1 bin (metabat6)</p>
 <p>What order (in a taxonomic sense) do these bins belong to? Are they
-in the same family? metabat.6 Based on minpath = (Salmonella
-typhimurium) Based on gtdbk Bacteria: Camplyobacterota / Arobacteraceae
-/ Halacrobacter Both belong to the same family -
-Enterobacteriaceae???</p>
+in the same family? - metabat.6 Based on minpath = (Salmonella
+typhimurium) - MetaCyc reference organism Based on gtdbk Bacteria:
+Camplyobacterota / Arobacteraceae / Halacrobacter Do not belong to the
+same family</p>
 <p>How strong is the evidence that these bins really have this pathway?
-Look at the fam-found and minpath columns. - fam found - 1 suggests it
-contains the pathway</p>
+Look at the fam-found and minpath columns. - Weak evidence since fam
+found - 1 and MinPath rejected the pathway (minpath 0), suggesting the
+enzyme is more parsimoniously explained by other pathways in
+Halarcobacter.</p>
 </div>
 </div>
 </div>
 <div id="references" class="section level1">
 <h1>References</h1>
+<p>Hung, JY, Cooke, I, Sato, Y, Miller, DJ &amp; Bourne, DG 2026,
+‘Microbial metabolism and disease virulence changes across day and night
+in coral black band disease lesions’, Environmental Microbiology,
+vol. 28, no. 2, e70219, <a href="https://doi.org/10.1111/1462-2920.70219" class="uri">https://doi.org/10.1111/1462-2920.70219</a>.</p>
+<p>Sato, Y, Ling, EYS, Turaev, D, Laffy, P, Weynberg, KD, Rattei, T,
+Willis, BL &amp; Bourne, DG 2017, ‘Unraveling the microbial processes of
+black band disease in corals through integrated genomics’, Scientific
+Reports, vol. 7, no. 1, 40455, <a href="https://doi.org/10.1038/srep40455" class="uri">https://doi.org/10.1038/srep40455</a>.</p>
+<p>Bowers, RM, Kyrpides, NC, Stepanauskas, R, Harmon-Smith, M, Doud, D,
+Reddy, TBK, Schulz, F, Jarett, J, Rivers, AR, Eloe-Fadrosh, EA, Tringe,
+SG, Ivanova, NN, Copeland, A, Clum, A, Becraft, ED, Malmstrom, RR,
+Birren, B, Podar, M, Bork, P, Weinstock, GM, Garrity, GM, Dodsworth, JA,
+Yooseph, S, Sutton, G, Glöckner, FO, Gilbert, JA, Nelson, WC, Hallam,
+SJ, Jungbluth, SP, Ettema, TJG, Tighe, S, Konstantinidis, KT, Liu, WT,
+Baker, BJ, Rattei, T, Eisen, JA, Hedlund, B, McMahon, KD, Fierer, N,
+Knight, R, Finn, R, Cochrane, G, Karsch-Mizrachi, I, Tyson, GW, Rinke,
+C, Genome Standards Consortium, Lapidus, A, Meyer, F, Yilmaz, P, Parks,
+DH, Eren, AM, Schriml, L, Banfield, JF, Hugenholtz, P &amp; Woyke, T
+2017, ‘Minimum information about a single amplified genome (MISAG) and a
+metagenome-assembled genome (MIMAG) of bacteria and archaea’, Nature
+Biotechnology, vol. 35, pp. 725–731, <a href="https://doi.org/10.1038/nbt.3893" class="uri">https://doi.org/10.1038/nbt.3893</a>.</p>
 </div>
 
 

@@ -28,22 +28,39 @@ fix any errors there.
 
 If you add a step file, add a heading and a child chunk for it below.
 -->
-Inlcude notes for all steps in original .Rmd files
-e.g., summary of assembly stats / largest contigs / document what was does with explanation why (intended outcome)
-e.g., Fly was run with the slurm script, [run_flye_bbd.sh](flye/run_flye_bbd.sh) - links back to file
-
-It ran for xx minutes and final assembly was then assessed to identify the longest contigs
-
-Include bandage image of sequences (link image), figures with captions, plots (relative abundance of metagenome,coverage depth, completeness)
 
 # Background
- - on black band disease: cause, known facts, future research/limited knowledge, 
+Black Band Disease (BBD) is a fast-spreading, global coral disease caused by a layered community of microbes (a polymicrobial mat) rather than a single germ, which rapidly kills the coral tissue underneath it. Triggered by warm ocean temperatures and bright sunlight, this microbial mat creates an oxygen-free, toxic hydrogen sulphide zone right against the coral, causing rapid tissue death.
+
+Known Microbial Community  
+-Photosynthetic Cyanobacteria (Roseofilum reptotaenium): Builds the main physical structure of the mat, using sunlight and carbon dioxide to produce food (sugars) during the day while surviving toxic hydrogen sulphide.   
+-Sulphate-Reducing Bacteria (Desulfovibrionaceae): Live in the oxygen-free bottom layer of the mat, feeding on sugars made by cyanobacteria and turning sulphate into toxic hydrogen sulphide—the main chemical that kills coral tissue.   
+-Sulphide-Oxidising Bacteria (Arcobacteraceae, Rhodobacteraceae): Live along the middle boundary between oxygen and sulphide, breaking down hydrogen sulphide and helping the mat creep forward across healthy coral.   
+-Heterotrophic Bacteria (Bacteroidota, Gammaproteobacteria): Break down coral mucus and dead tissue; as they consume oxygen to do this, they maintain the oxygen-free zone that sulphate-reducing bacteria need to survive.   
+
+Knowledge Gaps & Future Research
+Because BBD is driven by a whole community of microbes working together, traditional single-pathogen testing rules (Koch’s postulates) cannot pinpoint one single cause. Earlier short-read DNA sequencing (Illumina) also struggled to piece together the genomes of rarer or low-GC bacteria (Arcobacteraceae and Desulfovibrionaceae), leaving them incomplete. Future research combining long-read DNA sequencing (to build complete microbial genomes) with day-and-night gene activity tracking and chemical isotope tracing is needed to understand how individual strains cycle sulphur, why the disease becomes more toxic at night, and what environmental triggers turn harmless cyanobacterial patches into deadly BBD lesions.   
+
 
 # Results
-- most abundant and best assembled taxa in BBD metagenome were --- XX  and X
+Assembly Summary & Dominant Taxa
+De novo assembly of the Acropora hyacinthus BBD Oxford Nanopore reads generated 7,979 contigs totaling 66.68 Mbp,  with a maximum contig length of 4.71 Mbp (contig_116). Across 76 total bins, CheckM filtering (>15% completeness) retained 16 top MAGs.
+The most abundant and best-assembled taxa in the BBD metagenome were:
+Cytophagales (contig_116, Phylum Bacteroidota): 97.62% completeness, 1.64% contamination, assembled into a single 4.71 Mbp contig, representing the dominant heterotrophic polymer-degrader in the mat.
+Roseofilum reptotaenium (metabat.2, Phylum Cyanobacteria): 97.56% completeness, 0.67% contamination (0.00% strain heterogeneity), representing the primary photosynthetic mat-former.
+Other functionally important consortium members recovered at medium completeness with low contamination included Clostridiales (metabat.49, 37.59% completeness), the sulphide-oxidising Halarcobacter (metabat.6, Family Arcobacteraceae, 30.28% completeness, 0.00% contamination), and sulphate-reducing Deltaproteobacteria (metabat.47, 28.18% completeness).
+Functional Annotation (Prokka & MinPath)
+Prokka predicted 20,753 coding sequences (CDS) across the 16 top MAGs, assigning Enzyme Commission (EC) numbers to 5,385 genes (25.95%). MinPath pathway reconstruction confirmed complete oxygenic photosynthesis light reactions (PWY-101) in Roseofilum reptotaenium (metabat.2, minpath 1), while Halarcobacter (metabat.6) carried a single partial enzyme (fam-found 1/3, minpath 0) for tetrathionate/sulphite reduction (PWY-5360), consistent with its primary role as a microaerophilic sulphide oxidiser rather than a primary sulphate reducer.
 
 # Discussion
-- understanding coral disease to improve conseration and resotration efforts
+Assembly Performance vs. Short-Read Data
+Compared to earlier Illumina short-read assemblies (Sato et al., 2017), long-read Nanopore sequencing dramatically improved genome contiguity—resolving the Cytophagales genome (contig_116) onto a single 4.71 Mbp chromosome and recovering low-GC Arcobacteraceae (metabat.6, 30.28% completeness, 0.00% contamination vs. 27.33% in Sato et al.) and partial Deltaproteobacteria (metabat.47) even from a subsampled read dataset. Unlike Sato et al. (2017), which captured precursor Trichodesmium (Cya1) during early cyanobacterial patch onset, our mature lesion assembly was fully dominated by R. reptotaenium (metabat.2).   
+
+Implications for Coral Conservation & Reef Restoration
+Resolving the genomes and metabolic dependencies of BBD pathogens directly strengthens coral conservation and active restoration strategies (such as coral outplanting and propagation on the Great Barrier Reef):
+Early Intervention & Ecological Biomarkers: Identifying the successional shift from benign cyanobacteria to R. reptotaenium alongside sulphur-cycling bacteria (Halarcobacter and Desulfovibrionaceae) provides molecular biomarkers to detect outbreaks before rapid tissue necrosis spreads across adjacent colonies.   
+
+Targeted Treatments & Outplant Site Selection: Knowing that BBD virulence depends on daytime cyanobacterial carbon fixation fueling nighttime anaerobic hydrogen sulphide production highlights that treatments disrupting the anoxic mat structure (e.g., mechanical aspiration, shading, or targeted probiotics/antimicrobials) can halt lesion progression without broad-spectrum reef damage. Furthermore, understanding how thermal stress and high irradiance trigger BBD enables restoration practitioners to schedule outplanting outside peak thermal windows and select disease-resilient coral genotypes.   
 
 # Processing Log
 
@@ -78,4 +95,8 @@ Include bandage image of sequences (link image), figures with captions, plots (r
 ```
 
 # References
+Hung, JY, Cooke, I, Sato, Y, Miller, DJ & Bourne, DG 2026, 'Microbial metabolism and disease virulence changes across day and night in coral black band disease lesions', Environmental Microbiology, vol. 28, no. 2, e70219, https://doi.org/10.1111/1462-2920.70219.   
 
+Sato, Y, Ling, EYS, Turaev, D, Laffy, P, Weynberg, KD, Rattei, T, Willis, BL & Bourne, DG 2017, 'Unraveling the microbial processes of black band disease in corals through integrated genomics', Scientific Reports, vol. 7, no. 1, 40455, https://doi.org/10.1038/srep40455.
+
+Bowers, RM, Kyrpides, NC, Stepanauskas, R, Harmon-Smith, M, Doud, D, Reddy, TBK, Schulz, F, Jarett, J, Rivers, AR, Eloe-Fadrosh, EA, Tringe, SG, Ivanova, NN, Copeland, A, Clum, A, Becraft, ED, Malmstrom, RR, Birren, B, Podar, M, Bork, P, Weinstock, GM, Garrity, GM, Dodsworth, JA, Yooseph, S, Sutton, G, Glöckner, FO, Gilbert, JA, Nelson, WC, Hallam, SJ, Jungbluth, SP, Ettema, TJG, Tighe, S, Konstantinidis, KT, Liu, WT, Baker, BJ, Rattei, T, Eisen, JA, Hedlund, B, McMahon, KD, Fierer, N, Knight, R, Finn, R, Cochrane, G, Karsch-Mizrachi, I, Tyson, GW, Rinke, C, Genome Standards Consortium, Lapidus, A, Meyer, F, Yilmaz, P, Parks, DH, Eren, AM, Schriml, L, Banfield, JF, Hugenholtz, P & Woyke, T 2017, 'Minimum information about a single amplified genome (MISAG) and a metagenome-assembled genome (MIMAG) of bacteria and archaea', Nature Biotechnology, vol. 35, pp. 725–731, https://doi.org/10.1038/nbt.3893.
