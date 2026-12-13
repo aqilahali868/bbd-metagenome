@@ -18,9 +18,9 @@ knitr::opts_hooks$set(engine = function(options) {
 ```
 
 <!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
+De novo assembly of Oxford Nanopore long reads (bbd_0.1.fastq.gz) using Flye (--meta mode via Slurm job 514). Because metagenomes contain species at vastly different abundances, --meta handles uneven coverage to reconstruct contiguous scaffolds (flye/bbd/assembly.fasta) without collapsing strain variation.
 -->
+
 
 Assembly of the BBD nanopore reads with Flye. Commands for this step were run in `flye/`.
 Change directory to flye

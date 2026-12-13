@@ -18,9 +18,9 @@ knitr::opts_hooks$set(engine = function(options) {
 ```
 
 <!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
+Predicting open reading frames (CDS, rRNA, tRNA) and assigning putative protein functions and Enzyme Commission (EC) numbers across the 16 top bins using Prokka (Slurm job 551). Prokka outputs .tsv annotation tables for each bin, linking locus tags to homologous enzymes required for metabolic pathway reconstruction.
 -->
+
 
 Gene prediction and annotation of the most complete bins with Prokka. Commands for this step were run in `prokka/`.
 

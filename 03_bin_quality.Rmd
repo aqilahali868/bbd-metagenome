@@ -18,14 +18,11 @@ knitr::opts_hooks$set(engine = function(options) {
 ```
 
 <!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
+Evaluating MAG completeness and contamination using CheckM (lineage_wf), which searches for lineage-specific single-copy marker genes. Because MetaBAT 2 often excludes single-contig chromosomes, the longest contig (contig_116, 4,706,701 bp) was manually extracted with samtools faidx and added to bins_bbd/ prior to running CheckM (Slurm job 528). Filtering checkm_results_bbd.txt for bins with >15% completeness (awk '$13>15') isolated 16 top bins (bbd_topbins.txt) for downstream taxonomic and functional profiling.
 -->
 
+
 Completeness and contamination of each bin, estimated with CheckM, and selection of the most complete bins for further analysis. Commands for this step were run in `checkm/`.
-
-Now run checkm on the bins created by metabat. Take notes on this step and on step 5 in 03_bin_quality.Rmd.
-
 
 Change directory 
 ```{bash}

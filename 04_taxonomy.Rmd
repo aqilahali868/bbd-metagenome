@@ -18,9 +18,9 @@ knitr::opts_hooks$set(engine = function(options) {
 ```
 
 <!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
+Assigning standardized bacterial taxonomy to the 16 top MAGs (genomes/*.fa) using GTDB-Tk (classify_wf, Slurm job 535). GTDB-Tk places each MAG into the Genome Taxonomy Database reference tree using 120 bacterial marker genes (gtdbtk.bac120.summary.tsv), identifying key Black Band Disease consortium members including Roseofilum reptotaenium (Cyanobacteria), Cytophagales (Bacteroidota), and Halarcobacter (Arcobacteraceae, Campylobacterota).
 -->
+
 
 Taxonomic classification of the most complete bins with GTDB-Tk. Commands for this step were run in `gtdbtk/`.
 

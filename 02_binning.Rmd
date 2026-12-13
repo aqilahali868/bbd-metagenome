@@ -18,13 +18,10 @@ knitr::opts_hooks$set(engine = function(options) {
 ```
 
 <!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
+Grouping assembled contigs into draft Metagenome-Assembled Genomes (MAGs) using MetaBAT 2. Contig coverage depths were extracted from flye/bbd/assembly_info.txt (depths_bbd.txt), and contigs were sorted by depth (samtools faidx) into assembly_bbd_ordered.fasta. Running metabat2 (--cvExt --seed 5) clusters contigs into species-level bins (bins_bbd/metabat.*.fa) based on tetranucleotide frequency and differential coverage.
 -->
 
 Binning of the assembled contigs into genomes with MetaBAT 2. Commands for this step were run in `metabat/`.
-
-After your flye assembly has run you should perform binning with metabat. Take notes on this step in 02_binning.Rmd.
 
 Change directory 
 ```{bash}

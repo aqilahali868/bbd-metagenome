@@ -18,8 +18,7 @@ knitr::opts_hooks$set(engine = function(options) {
 ```
 
 <!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
+Reconstructing minimal metabolic pathways from Prokka EC numbers using MinPath. Unlike a "naive" approach (which flags a pathway as present if even one enzyme is found), MinPath uses parsimony (minpath 1) to retain only the minimum set of pathways needed to explain the observed EC numbers, reducing false-positive pathway calls.
 -->
 
 Metabolic pathways inferred from the Prokka annotations with MinPath. Commands for this step were run in `minpath/`.
@@ -81,6 +80,13 @@ grep 'PWY-101' *.ec.report
 Output Table: contig_116.ec.report:path PWY-101 any n/a  naive 1  minpath 0  fam0  4  fam-found  1  name  photosynthesis light reactions
 
 Question 4.1
+
+
+Complete pathway (fam-found = 4 out of fam0 = 4): Check which bin in your grep 'PWY-101' output has fam-found 4 (typically the Roseofilum reptotaenium bin).
+Retained by MinPath (minpath 1): 2 bins (metabat.2 and metabat.71). Cross-referencing gtdbtk.bac120.summary.tsv confirms the cyanobacterial identity of the primary photosynthetic bin.
+
+
+
 How many bins contain at least one gene from this pathway?
 - PWY-101 = 4 bins (contig_116, metabat:2,33,71)
 
@@ -114,10 +120,11 @@ How many bins contain the pathway PWY-5360?
 - PWY-5360 = 1 bin (metabat6)
 
 What order (in a taxonomic sense) do these bins belong to? Are they in the same family?
-metabat.6
-Based on minpath = (Salmonella typhimurium)
+- metabat.6
+Based on minpath = (Salmonella typhimurium) - MetaCyc reference organism 
 Based on gtdbk Bacteria: Camplyobacterota / Arobacteraceae / Halacrobacter
-Both belong to the same family - Enterobacteriaceae???
+Do not belong to the same family 
 
 How strong is the evidence that these bins really have this pathway? Look at the fam-found and minpath columns.
-- fam found - 1 suggests it contains the pathway 
+- Weak evidence since fam found - 1 and MinPath rejected the pathway (minpath 0), suggesting the enzyme is more parsimoniously explained by other pathways in Halarcobacter. 
+
